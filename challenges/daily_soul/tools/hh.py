@@ -4,6 +4,12 @@ from ctypes import wintypes
 from PIL import ImageGrab
 u = ctypes.windll.user32
 u.SetProcessDPIAware()
+def exe(h):
+    pid=wintypes.DWORD(); u.GetWindowThreadProcessId(h, ctypes.byref(pid))
+    k=ctypes.windll.kernel32; hp=k.OpenProcess(0x1000, False, pid.value)
+    if not hp: return ''
+    b=ctypes.create_unicode_buffer(520); n=wintypes.DWORD(520)
+    k.QueryFullProcessImageNameW(hp, 0, b, ctypes.byref(n)); k.CloseHandle(hp); return b.value
 def find(kw='Higgsfield', no='Discord'):
     res = []
     @ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
@@ -11,11 +17,14 @@ def find(kw='Higgsfield', no='Discord'):
         if u.IsWindowVisible(h):
             b = ctypes.create_unicode_buffer(512); u.GetWindowTextW(h, b, 512)
             t = b.value
-            if kw in t and no not in t and 'ttapp' not in t: res.append(h)
+            # 11/29: 디스코드 창 제목이 "Higgsfield AI"라 오인 → 크롬 창 + 'Higgsfield AI' 제외 + discord 프로세스 제외
+            if kw in t and no not in t and 'ttapp' not in t and 'Higgsfield AI' not in t and exe(h).lower().endswith('chrome.exe'): res.append(h)
         return True
     u.EnumWindows(cb, 0); return res[0] if res else None
 def front():
-    h = find(); u.ShowWindow(h, 9); u.keybd_event(0x12,0,0,0); u.keybd_event(0x12,0,2,0)
+    h = find()
+    if not h: print('NOTFOUND: 힉스필드 앱(크롬) 창 없음 — 중단'); sys.exit(2)
+    u.ShowWindow(h, 9); u.keybd_event(0x12,0,0,0); u.keybd_event(0x12,0,2,0)
     u.SetForegroundWindow(h); time.sleep(0.4); u.ShowWindow(h, 3); time.sleep(0.6)
 def clk(x, y):
     u.SetCursorPos(x, y); time.sleep(0.2); u.mouse_event(2,0,0,0,0); time.sleep(0.06); u.mouse_event(4,0,0,0,0)
