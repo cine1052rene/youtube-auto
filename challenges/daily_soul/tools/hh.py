@@ -17,13 +17,13 @@ def find(kw='Higgsfield', no='Discord'):
         if u.IsWindowVisible(h):
             b = ctypes.create_unicode_buffer(512); u.GetWindowTextW(h, b, 512)
             t = b.value
-            # 11/29: 디스코드 창 제목이 "Higgsfield AI"라 오인 → 크롬 창 + 'Higgsfield AI' 제외 + discord 프로세스 제외
-            if kw in t and no not in t and 'ttapp' not in t and 'Higgsfield AI' not in t and exe(h).lower().endswith('chrome.exe'): res.append(h)
+            # 11/29 디스코드 오인 → chrome.exe 창만 + 제목에 Discord 제외 (12/4: 앱 제목이 'Higgsfield AI — ...'로 바뀌어 제목 제외 조건은 삭제)
+            if kw in t and no not in t and 'ttapp' not in t and exe(h).lower().endswith('chrome.exe'): res.append(h)
         return True
     u.EnumWindows(cb, 0); return res[0] if res else None
 def front():
     h = find()
-    if not h: print('NOTFOUND: 힉스필드 앱(크롬) 창 없음 — 중단'); sys.exit(2)
+    if not h: print('NOTFOUND: higgsfield chrome app window not found - stop'); sys.exit(2)
     u.ShowWindow(h, 9); u.keybd_event(0x12,0,0,0); u.keybd_event(0x12,0,2,0)
     u.SetForegroundWindow(h); time.sleep(0.4); u.ShowWindow(h, 3); time.sleep(0.6)
 def clk(x, y):
