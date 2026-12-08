@@ -65,6 +65,32 @@ CH[10]="$GOM; $KONG"
 IMG[11]="wide shot from directly behind of Gomgom walking away along a bright sunny spring flower path, only Gomgom's plain cream back visible with a short round tail, the yellow star badge is on its front chest so it cannot be seen from behind, nothing on its back except the thin satchel strap, its face not visible, tiny Kong sitting at the very top center of Gomgom's head, felt petals drifting in the air, the path winding over rolling green hills toward a tiny village far away, clear blue sky"
 CH[11]="$GOM; $KONG"
 
+# 12/8 영상 문장(씨댄스 2.5, 생성은 C:/tmp/vid1617.py)
+VTAIL="smooth gentle camera motion with a clear change of viewpoint, bright airy pastel light, light cheerful colors"
+declare -A MOV DUR
+MOV[01]="Gomgom's shoulders shake gently as it sniffles, its lips pout and tremble, Kong on its head peeks down worriedly, the camera slowly pushes in toward Gomgom from the front"
+DUR[01]=4
+MOV[02]="Gomgom trips on the pebble and wobbles forward, flailing its arms, then tumbles softly onto the path, Kong flaps its tiny wings and flutters up above its head, the camera stays low at the side and tracks the fall"
+DUR[02]=4
+MOV[03]="Gomgom gently blows on its scraped knee with puffed cheeks and flinches a little, its paws cupping the knee, the camera stays almost still with a very slow push in"
+DUR[03]=4
+MOV[04]="the little grey rain cloud puffs up and swells above Gomgom's head while its shoulders sink lower and its ears droop, a few tiny raindrops fall, Kong on the stump leans toward it, the camera slowly rises from low to a slightly higher angle"
+DUR[04]=4
+MOV[05]="the yellow and the grey felt arrows bob gently up and down in the sky like floating balloons, petals drift past, the camera slides slowly sideways across the meadow"
+DUR[05]=4
+MOV[06]="the yellow felt arrow lands softly with a little bounce and settles stuck at a slant in the grass, felt petals puff up around it and float down, the camera stays at ground level and slowly circles a little"
+DUR[06]=4
+MOV[07]="Gomgom turns the grey felt arrow over in its paws and fiddles with it sadly, a tear wobbles in its eye, Kong looks down at the arrow, the camera moves slowly over Gomgom's shoulder"
+DUR[07]=4
+MOV[08]="the grey rain cloud above Gomgom grows bigger and darker, tiny raindrops patter down on Gomgom only, Gomgom hunches sadly holding the arrow, the camera slowly pulls back to a wide shot showing the sunny meadow all around"
+DUR[08]=4
+MOV[09]="Kong pecks the grey arrow and it snaps softly in half, Gomgom's eyes widen in surprise, the clouds part and warm sunbeams pour down, the camera stays at Kong's height and pushes in slightly"
+DUR[09]=4
+MOV[10]="Gomgom presses the pink heart bandage on its knee with two little taps and breaks into a big happy smile, Kong on its head bounces happily, the camera looks down from slightly above and slowly circles"
+DUR[10]=4
+MOV[11]="Gomgom walks slowly away along the sunny flower path with Kong on its head, felt petals drift through the air, the camera slowly pulls back and rises behind them, keeping them small in the wide bright landscape"
+DUR[11]=6
+
 mkdir -p img
 KEYS="01 02 03 04 05 06 07 08 09 10 11"
 [ $# -ge 2 ] && KEYS="${*:2}"

@@ -64,6 +64,32 @@ IMG[11]="the mended $CUP with a shiny gold seam sitting alone on a wooden window
 CH[11]=""
 NOREF[08]=1
 
+# 12/8 영상 문장(씨댄스 2.5, 생성은 C:/tmp/vid1617.py)
+VTAIL="smooth gentle camera motion with a clear change of viewpoint, bright airy pastel light, light cheerful colors"
+declare -A MOV DUR
+MOV[01]="Gomgom looks down at the cracked teacup and lets out a small sigh, its shoulders droop, Kong on its head peeks down at the cup, the camera slowly pushes in"
+DUR[01]=4
+MOV[02]="the two paws slowly turn the cracked sky-blue teacup to show the lightning-shaped crack, soft light glints on the glaze, the camera moves in a slow half circle around the cup"
+DUR[02]=4
+MOV[03]="Gomgom blinks slowly while resting its chin on its paws, Kong tilts its head left and right looking at the cup, the camera stays still with only a very slight drift"
+DUR[03]=4
+MOV[04]="Raccoon Potter lifts the lid of the gold powder jar and a soft golden sparkle glows out, Gomgom's eyes go wide and round, Kong leans forward, the camera slides sideways past the workbench"
+DUR[04]=4
+MOV[05]="the tiny brush slowly paints gold along the crack line of the cup, the gold line spreads and gleams, the camera follows the brush tip closely"
+DUR[05]=4
+MOV[06]="golden dust motes sparkle and drift slowly in the warm sunbeams, the gold seams on the bowls glint, the camera rises slowly up along the shelves"
+DUR[06]=4
+MOV[07]="a ray of sunlight slides across the bowl and the gold seams sparkle one after another, the camera stays almost still with a very slow push in"
+DUR[07]=4
+MOV[08]="a few maple leaves drift slowly down onto the mossy stones and into the chipped bowl, the camera glides slowly sideways through the quiet garden"
+DUR[08]=4
+MOV[09]="Gomgom lifts the mended cup up with both paws, its eyes sparkle and it breaks into a big happy smile, Raccoon Potter nods warmly, Kong bounces on Gomgom's head, the camera looks up from below and slowly rises"
+DUR[09]=4
+MOV[10]="soft steam curls up from the cocoa, Gomgom takes a small sip and its cheeks blush rosy, Kong peers closely at the gold line on the cup, the camera slowly slides sideways"
+DUR[10]=4
+MOV[11]="the warm sunset light slowly brightens and the gold seam on the teacup glimmers, a gentle breeze moves the curtain, the camera slowly pulls back from the cup revealing the window and the sunset village"
+DUR[11]=6
+
 mkdir -p img
 KEYS="01 02 03 04 05 06 07 08 09 10 11"
 [ $# -ge 2 ] && KEYS="${*:2}"
