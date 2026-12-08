@@ -41,6 +41,7 @@ fetch() {
 declare -A IMG CH
 GOMSAD="${GOM/soft pink blush on the cheeks and a gentle warm smile/soft pink blush on the cheeks, sad droopy eyebrows, a small downturned frown and teary eyes, clearly not smiling}"
 declare -A NOREF
+NOREF[06]=1
 IMG[01]="medium close shot of Gomgom sitting in the grass beside a flower path, hugging its knees with both arms, a teary pouting sad face with trembling lips, tiny Kong sitting at the very top center of Gomgom's head looking down worriedly, colorful felt spring flowers, a winding flower path, rolling green hills and a tiny village far behind"
 CH[01]="$GOM; $KONG"
 IMG[02]="side view at low ground level of Gomgom on a spring flower path tripping over a small round pebble, its foot caught, its body tipping forward off balance with both arms flung out and a surprised face, tiny Kong flapping its little wings just above Gomgom's head in surprise, felt flowers along both sides of the path, green hills and blue sky behind"
@@ -51,13 +52,13 @@ IMG[04]="low angle shot of Gomgom sitting in the grass with its head hanging dow
 CH[04]="$GOMSAD; $KONG"
 IMG[05]="storybook style scene: two $ARROWS floating side by side in the bright sky above a felt flower meadow, one yellow arrow and one grey arrow, gently hovering like balloons, puffy felt clouds, rolling hills and flowers below, no characters"
 CH[05]=""
-IMG[06]="ground level close shot of $YEL stuck at a slant into the soft ground of the flower meadow, its ball tip buried in the grass and its feather fins sticking up, right next to Gomgom's knee as Gomgom sits in the grass, only Gomgom's lower body, knee and paw at the edge of the frame, a few felt petals floating up around the arrow, flowers and the path stretching into the distance"
-CH[06]="$GOM"
+IMG[06]="low ground level close shot of $YEL that has just landed and is stuck upright at a slant in the soft green grass of a felt flower meadow, its round ball tip pushed into the ground and its three yellow feather fins pointing up toward the sky, a few felt petals bouncing up around it from the impact, no animals and no characters at all, colorful felt flowers and the winding flower path stretching into the distance"
+CH[06]=""
 IMG[07]="over the shoulder shot of Gomgom sitting in the grass holding $GRY horizontally across both paws, looking down at it with a glum gloomy face and droopy ears, tiny Kong sitting at the very top center of Gomgom's head, the spring flower path and hills ahead"
 CH[07]="$GOMSAD; $KONG"
 IMG[08]="wide shot of Gomgom sitting in the flower meadow holding $GRY, a big puffy grey felt rain cloud swelling directly above its head dropping tiny felt raindrops only on Gomgom, Gomgom looking down sadly, while everywhere else is bright sunny spring with flowers, tiny Kong sitting at the very top center of Gomgom's head"
 CH[08]="$GOMSAD; $KONG"
-IMG[09]="close shot at Kong's height: $GRY lying across the top of a small round tree stump, tiny Kong standing on the tree stump and snapping the arrow in half with its little beak, Gomgom sitting beside the stump watching with wide surprised eyes, sunbeams breaking through clouds, flowers all around"
+IMG[09]="close shot at Kong's height: $GRY lying across the flat top of a small round tree stump, tiny Kong standing on the stump beside the arrow and pecking the middle of the arrow shaft with its little beak so the shaft snaps and bends in half, Gomgom sitting beside the stump watching with wide surprised eyes and an open mouth, sunbeams breaking through clouds, flowers all around"
 CH[09]="$GOM; $KONG"
 IMG[10]="slightly high angle shot of Gomgom sitting in the grass with a small pink felt heart-shaped bandage on its knee, beaming a big bright happy smile, tiny Kong sitting at the very top center of Gomgom's head smiling, sunny flower meadow and path around"
 CH[10]="$GOM; $KONG"
