@@ -2,6 +2,7 @@
 # 16화 「두 번째 화살」 그림 생성 (12/8). 사용: bash generate.sh img [키...]
 # 15화 generate.sh 구조·캐릭터 문장(매끈한 벨벳 펠트) 그대로, 배경은 낮 봄 꽃길(14화 낮 STYLE 기반)
 # 영상 단계는 그림 승인 후 추가
+# 12/8 재생성 7장: 슬픈 컷은 GOMSAD(미소 문구 제거), 인물 없는 컷은 NOREF(기준 그림 없이), 화살 모양 구체화, 뒷모습 배지 위치 명시
 set -u
 cd "$(dirname "$0")"
 export PATH="/c/Users/cine1/AppData/Roaming/npm:/c/Users/cine1/AppData/Local/Programs/Python/Python312:$PATH"
@@ -11,8 +12,8 @@ LOG=gen.log
 GOM="Gomgom, a small round cream-colored needle-felted wool bear made of smooth densely felted wool with a soft velvety matte surface and fine short fibers, small round ears with pale pink inner ears, bright round black bead eyes, a small dark brown nose, soft pink blush on the cheeks and a gentle warm smile, wearing a small matte yellow felt star badge on its chest and a tiny brown felt satchel bag across its body"
 KONG="Kong, a tiny round yellow needle-felted baby chick of smooth velvety felt with pink blush cheeks, a small orange beak and one small green bean sprout with two round leaves on top of its head"
 ARROWS="soft squishy plush felt arrows like stuffed toys, thick and rounded with completely round blunt soft tips and no sharp points, little felt feather fletching"
-YEL="a soft plush yellow felt arrow, thick and rounded with a completely round blunt soft tip and no sharp point"
-GRY="a soft plush grey felt arrow, thick and rounded with a completely round blunt soft tip and no sharp point"
+YEL="a soft plush yellow felt toy arrow that clearly looks like an arrow: a long straight thin yellow felt stick shaft, a small soft round felt ball tip at the front end instead of a sharp point, and three small yellow felt feather fins at the back end"
+GRY="a soft plush grey felt toy arrow that clearly looks like an arrow: a long straight thin grey felt stick shaft, a small soft round felt ball tip at the front end instead of a sharp point, and three small grey felt feather fins at the back end"
 SIZE="Gomgom is a palm-sized needle-felted doll about three heads tall"
 STYLE="richly detailed handmade miniature world filling the whole background with layered foreground, midground and background full of cute tiny handmade props, never a plain empty wall, white haze or empty backdrop, detailed scenery receding deep into the distance, a bright spring day with soft warm golden daylight, bright cheerful exposure, gentle depth of field that keeps the detailed background readable, cozy warm pastel palette with natural soft leafy greens and colorful felt spring flowers, handmade felt, knit, wood and ceramic textures, characters made of smooth densely felted wool with a soft velvety matte finish like a premium handmade plush, high quality 3D animated film render, cinematic composition, vertical 9:16, warm and cozy mood"
 
@@ -38,27 +39,29 @@ fetch() {
 }
 
 declare -A IMG CH
+GOMSAD="${GOM/soft pink blush on the cheeks and a gentle warm smile/soft pink blush on the cheeks, sad droopy eyebrows, a small downturned frown and teary eyes, clearly not smiling}"
+declare -A NOREF
 IMG[01]="medium close shot of Gomgom sitting in the grass beside a flower path, hugging its knees with both arms, a teary pouting sad face with trembling lips, tiny Kong sitting at the very top center of Gomgom's head looking down worriedly, colorful felt spring flowers, a winding flower path, rolling green hills and a tiny village far behind"
 CH[01]="$GOM; $KONG"
 IMG[02]="side view at low ground level of Gomgom on a spring flower path tripping over a small round pebble, its foot caught, its body tipping forward off balance with both arms flung out and a surprised face, tiny Kong flapping its little wings just above Gomgom's head in surprise, felt flowers along both sides of the path, green hills and blue sky behind"
 CH[02]="$GOM; $KONG"
 IMG[03]="close-up of Gomgom's felt knee as it sits in the grass, a tiny red scrape mark on the cream felt knee, Gomgom's two paws cupped gently around the knee, Gomgom's face partly visible blowing softly on it, felt daisies and clover around, the flower path blurred softly behind"
 CH[03]="$GOM"
-IMG[04]="low angle shot of Gomgom sitting in the grass with its head hanging low and shoulders slumped, a small grey felt rain cloud floating right above its head, tiny Kong sitting on top of a small round tree stump next to Gomgom looking at it, the sunny spring flower field, path and hills all around"
-CH[04]="$GOM; $KONG"
+IMG[04]="low angle shot of Gomgom sitting in the grass with its head hanging down low, chin toward its chest, shoulders slumped and drooping, looking sad and gloomy, a small grey felt rain cloud floating directly above the top of its head dripping a few tiny raindrops onto it, tiny Kong sitting on top of a small round tree stump next to Gomgom looking at it worriedly, the sunny spring flower field, path and hills all around"
+CH[04]="$GOMSAD; $KONG"
 IMG[05]="storybook style scene: two $ARROWS floating side by side in the bright sky above a felt flower meadow, one yellow arrow and one grey arrow, gently hovering like balloons, puffy felt clouds, rolling hills and flowers below, no characters"
 CH[05]=""
-IMG[06]="ground level shot of $YEL softly stuck upright in the flower meadow ground right next to Gomgom's knee, a few felt petals floating up around it, Gomgom's knee and paw at the edge of the frame, flowers and the path stretching into the distance"
+IMG[06]="ground level close shot of $YEL stuck at a slant into the soft ground of the flower meadow, its ball tip buried in the grass and its feather fins sticking up, right next to Gomgom's knee as Gomgom sits in the grass, only Gomgom's lower body, knee and paw at the edge of the frame, a few felt petals floating up around the arrow, flowers and the path stretching into the distance"
 CH[06]="$GOM"
-IMG[07]="over the shoulder shot of Gomgom sitting in the grass holding $GRY in both paws, looking down at it with a glum gloomy face, tiny Kong sitting at the very top center of Gomgom's head, the spring flower path and hills ahead"
-CH[07]="$GOM; $KONG"
-IMG[08]="wide shot of Gomgom sitting in the flower meadow holding $GRY, a big puffy grey felt rain cloud swelling above its head dropping a few tiny felt raindrops only on Gomgom, while everywhere else is bright sunny spring with flowers, tiny Kong sitting at the very top center of Gomgom's head"
-CH[08]="$GOM; $KONG"
+IMG[07]="over the shoulder shot of Gomgom sitting in the grass holding $GRY horizontally across both paws, looking down at it with a glum gloomy face and droopy ears, tiny Kong sitting at the very top center of Gomgom's head, the spring flower path and hills ahead"
+CH[07]="$GOMSAD; $KONG"
+IMG[08]="wide shot of Gomgom sitting in the flower meadow holding $GRY, a big puffy grey felt rain cloud swelling directly above its head dropping tiny felt raindrops only on Gomgom, Gomgom looking down sadly, while everywhere else is bright sunny spring with flowers, tiny Kong sitting at the very top center of Gomgom's head"
+CH[08]="$GOMSAD; $KONG"
 IMG[09]="close shot at Kong's height: $GRY lying across the top of a small round tree stump, tiny Kong standing on the tree stump and snapping the arrow in half with its little beak, Gomgom sitting beside the stump watching with wide surprised eyes, sunbeams breaking through clouds, flowers all around"
 CH[09]="$GOM; $KONG"
 IMG[10]="slightly high angle shot of Gomgom sitting in the grass with a small pink felt heart-shaped bandage on its knee, beaming a big bright happy smile, tiny Kong sitting at the very top center of Gomgom's head smiling, sunny flower meadow and path around"
 CH[10]="$GOM; $KONG"
-IMG[11]="wide shot from behind of Gomgom walking away along a bright sunny spring flower path, only Gomgom's back visible, its face and chest badge not visible, tiny Kong sitting at the very top center of Gomgom's head, felt petals drifting in the air, the path winding over rolling green hills toward a tiny village far away, clear blue sky"
+IMG[11]="wide shot from directly behind of Gomgom walking away along a bright sunny spring flower path, only Gomgom's plain cream back visible with a short round tail, the yellow star badge is on its front chest so it cannot be seen from behind, nothing on its back except the thin satchel strap, its face not visible, tiny Kong sitting at the very top center of Gomgom's head, felt petals drifting in the air, the path winding over rolling green hills toward a tiny village far away, clear blue sky"
 CH[11]="$GOM; $KONG"
 
 mkdir -p img
@@ -68,7 +71,11 @@ for k in $KEYS; do
   f="img/$k.png"; [ -s "$f" ] && { log "건너뜀 $f"; continue; }
   log "그림 $k"
   P="${IMG[$k]}"; [ -n "${CH[$k]}" ] && P="$P, ${CH[$k]}, $SIZE"
-  id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --image-references "$REF" --aspect_ratio 9:16 --quality high) || true
+  if [ -n "${NOREF[$k]:-}" ]; then
+    id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --aspect_ratio 9:16 --quality high) || true
+  else
+    id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --image-references "$REF" --aspect_ratio 9:16 --quality high) || true
+  fi
   if [ -n "$id" ] && fetch "$id" "$f"; then log "완료 $f"; else log "실패 그림 $k"; fi
 done
 log "끝($STAGE)"

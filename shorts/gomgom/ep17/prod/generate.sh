@@ -2,6 +2,7 @@
 # 17화 「킨츠기」 그림 생성 (12/8). 사용: bash generate.sh img [키...]
 # 15화 generate.sh 구조·캐릭터 문장(매끈한 벨벳 펠트) 그대로, 배경은 아늑한 방·도자기 공방(14화 낮 STYLE 기반)
 # 영상 단계는 그림 승인 후 추가
+# 12/8 재생성 7장: 슬픈 컷은 GOMSAD(미소 문구 제거), 인물 없는 컷은 NOREF(기준 그림 없이), 화살 모양 구체화, 뒷모습 배지 위치 명시
 set -u
 cd "$(dirname "$0")"
 export PATH="/c/Users/cine1/AppData/Roaming/npm:/c/Users/cine1/AppData/Local/Programs/Python/Python312:$PATH"
@@ -35,11 +36,13 @@ fetch() {
 }
 
 declare -A IMG CH
+GOMSAD="${GOM/soft pink blush on the cheeks and a gentle warm smile/soft pink blush on the cheeks, sad droopy eyebrows, a small downturned frown and teary eyes, clearly not smiling}"
+declare -A NOREF
 POT="Raccoon Potter, a kind gentle needle-felted raccoon of smooth velvety grey felt with a dark eye mask, a striped bushy tail and a calm warm smile, wearing a brown felt apron, holding a tiny paintbrush, about as tall as Gomgom"
 CUP="a small sky-blue ceramic teacup"
 IMG[01]="medium shot of Gomgom standing by a cozy room window holding $CUP with a crack in both paws, looking down at it with a sad droopy face, tiny Kong sitting at the very top center of Gomgom's head, a knitted curtain, potted plants on the windowsill, a little felt town and green hills visible far outside the window"
 CH[01]="$GOM; $KONG"
-IMG[02]="close-up of Gomgom's two paws holding $CUP with a jagged lightning-shaped crack running down its side, soft window light on the glaze, the cozy room softly blurred behind"
+IMG[02]="extreme close-up of only two small cream felt bear paws holding $CUP with a jagged lightning-shaped crack running down its side, the cup filling most of the frame, no face visible, only the paws and the cup, soft window light on the glaze, the cozy room softly blurred behind"
 CH[02]="$GOM"
 IMG[03]="shot of a wooden table by the window with $CUP with a crack sitting on it, Gomgom sitting at the table with its chin resting on its paws staring at the cup, tiny Kong standing on the tabletop next to the cup also staring at it with its head tilted, a little vase of felt flowers, the window and a far view of hills behind"
 CH[03]="$GOM; $KONG"
@@ -51,7 +54,7 @@ IMG[06]="pottery workshop shelves filled with many handmade bowls and cups each 
 CH[06]=""
 IMG[07]="close-up of a handmade ceramic bowl mended with glowing gold seams sitting on a sunny windowsill, a ray of sunlight making the gold lines sparkle, a felt garden and distant hills softly visible through the window"
 CH[07]=""
-IMG[08]="quiet Japanese style garden behind the pottery workshop: mossy stones, an old chipped ceramic bowl among the moss, a few fallen autumn leaves, a small wooden fence, maple trees and soft distant mountains far away, warm calm golden light, no characters"
+IMG[08]="empty quiet Japanese style garden behind a pottery workshop with no animals and no characters at all: mossy stones, an old chipped ceramic bowl resting among the moss, a few fallen autumn maple leaves, a small bamboo fence, maple trees and soft distant mountains far away, warm calm golden light, peaceful and still"
 CH[08]=""
 IMG[09]="low angle shot of Gomgom happily holding up the mended $CUP in both paws, a shiny gold line winding across the cup like a river, Gomgom's eyes sparkling with a big bright smile, tiny Kong sitting at the very top center of Gomgom's head, Raccoon Potter standing beside smiling warmly, the sunny pottery workshop behind"
 CH[09]="$GOM; $KONG; $POT"
@@ -59,6 +62,7 @@ IMG[10]="cozy room by the window, Gomgom sitting at the wooden table sipping coc
 CH[10]="$GOM; $KONG"
 IMG[11]="the mended $CUP with a shiny gold seam sitting alone on a wooden windowsill table at golden sunset, warm orange sunset light glowing on the gold line, through the window a far felt village with tiny warm lights and rolling hills under an orange and pink sky, no characters"
 CH[11]=""
+NOREF[08]=1
 
 mkdir -p img
 KEYS="01 02 03 04 05 06 07 08 09 10 11"
@@ -67,7 +71,11 @@ for k in $KEYS; do
   f="img/$k.png"; [ -s "$f" ] && { log "건너뜀 $f"; continue; }
   log "그림 $k"
   P="${IMG[$k]}"; [ -n "${CH[$k]}" ] && P="$P, ${CH[$k]}, $SIZE"
-  id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --image-references "$REF" --aspect_ratio 9:16 --quality high) || true
+  if [ -n "${NOREF[$k]:-}" ]; then
+    id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --aspect_ratio 9:16 --quality high) || true
+  else
+    id=$(create_job seedream_v5_lite --prompt "$P, $STYLE" --image-references "$REF" --aspect_ratio 9:16 --quality high) || true
+  fi
   if [ -n "$id" ] && fetch "$id" "$f"; then log "완료 $f"; else log "실패 그림 $k"; fi
 done
 log "끝($STAGE)"
