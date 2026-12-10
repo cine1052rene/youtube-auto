@@ -19,6 +19,8 @@ EPS = [
     ('13', '../ep13/prod/img/cover_src.png', ['쓸모없어 보여도', '괜찮은 이유']),
     ('14', '../ep14/prod/img/09.png', ['자꾸 부딪힐 때', '물처럼']),
     ('15', '../ep15/prod/img/cover_src.png', ['아는 척', '안 해도 괜찮아']),
+    ('16', '../ep16/prod/img/08.png', ['아픈 건 한 번', '괴로움은 두 번']),
+    ('17', '../ep17/prod/img/09.png', ['깨진 자리가', '더 빛나는 이유']),
 ]
 W, H = 1080, 1920
 BROWN = (92, 60, 40)
@@ -29,7 +31,7 @@ def fit(im, w, h):
     x, y = (im.width - w) // 2, (im.height - h) // 2
     return im.crop((x, y, x + w, y + h))
 
-BOTTOM = {'11', '12', '13', '14', '15', '04', '05'}  # 위쪽에 콩이가 있어 제목을 아래로
+BOTTOM = {'11', '12', '13', '14', '15', '16', '17', '04', '05'}  # 위쪽에 콩이가 있어 제목을 아래로
 
 def cover(ep, src, lines):
     im = fit(Image.open(os.path.join(BASE, src)).convert('RGB'), W, H)
@@ -56,6 +58,9 @@ def cover(ep, src, lines):
     im.save(os.path.join(BASE, 'out', f'cover_ep{ep}_9x16.jpg'), quality=94)
     im.crop((0, 240, W, 240 + 1440)).save(os.path.join(BASE, 'out', f'cover_ep{ep}_grid_3x4_check.jpg'), quality=90)
 
+import sys
+ONLY = sys.argv[1:]
 for e in EPS:
+    if ONLY and e[0] not in ONLY: continue
     cover(*e)
 print('ok')
