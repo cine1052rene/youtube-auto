@@ -41,6 +41,8 @@ fetch() {
 declare -A IMG CH
 GOMSAD="${GOM/soft pink blush on the cheeks and a gentle warm smile/soft pink blush on the cheeks, sad droopy eyebrows, a small downturned frown and teary eyes, clearly not smiling}"
 declare -A NOREF
+NOREF[07]=1
+NOREF[05]=1
 NOREF[06]=1
 IMG[01]="medium close shot of Gomgom sitting in the grass beside a flower path, hugging its knees with both arms, a teary pouting sad face with trembling lips, tiny Kong sitting at the very top center of Gomgom's head looking down worriedly, colorful felt spring flowers, a winding flower path, rolling green hills and a tiny village far behind"
 CH[01]="$GOM; $KONG"
@@ -50,12 +52,12 @@ IMG[03]="close-up of Gomgom's felt knee as it sits in the grass, a tiny red scra
 CH[03]="$GOM"
 IMG[04]="low angle shot of Gomgom sitting in the grass with its head hanging down low, chin toward its chest, shoulders slumped and drooping, looking sad and gloomy, a small grey felt rain cloud floating directly above the top of its head dripping a few tiny raindrops onto it, tiny Kong sitting on top of a small round tree stump next to Gomgom looking at it worriedly, the sunny spring flower field, path and hills all around"
 CH[04]="$GOMSAD; $KONG"
-IMG[05]="storybook style scene: two $ARROWS floating side by side in the bright sky above a felt flower meadow, one yellow arrow and one grey arrow, gently hovering like balloons, puffy felt clouds, rolling hills and flowers below, no characters"
+IMG[05]="wide storybook shot of a bright blue spring sky above rolling felt hills and a flower meadow, $YEL and $GRY flying through the sky from left to right one behind the other, the yellow arrow in front and the grey arrow following behind it, both arrows pointing the same way to the right with their round ball tips at the front on the right side and their feather fins at the back on the left side, soft felt clouds, no characters at all"
 CH[05]=""
-IMG[06]="low ground level close shot of $YEL that has just landed and is stuck upright at a slant in the soft green grass of a felt flower meadow, its round ball tip pushed into the ground and its three yellow feather fins pointing up toward the sky, a few felt petals bouncing up around it from the impact, no animals and no characters at all, colorful felt flowers and the winding flower path stretching into the distance"
+IMG[06]="low ground level shot of a small patch of soft green grass in a felt flower meadow, $YEL in mid flight just above the grass on the left side of the frame, angled down toward the ground to the right, its round ball tip at the front pointing down-right and its feather fins at the back, about to land in the grass, flowers and the winding path in the distance, no characters at all"
 CH[06]=""
-IMG[07]="over the shoulder shot of Gomgom sitting in the grass holding $GRY horizontally across both paws, looking down at it with a glum gloomy face and droopy ears, tiny Kong sitting at the very top center of Gomgom's head, the spring flower path and hills ahead"
-CH[07]="$GOMSAD; $KONG"
+IMG[07]="the same low ground level shot of the same patch of soft green grass in the felt flower meadow, $YEL already stuck at a slant in the grass with its ball tip in the ground and its feather fins up, $GRY in mid flight just above the grass on the left side of the frame flying down toward the exact same spot right next to the yellow arrow, a few felt petals in the air, flowers and the winding path in the distance, no characters at all"
+CH[07]=""
 IMG[08]="wide shot of Gomgom sitting in the flower meadow holding $GRY, a big puffy grey felt rain cloud swelling directly above its head dropping tiny felt raindrops only on Gomgom, Gomgom looking down sadly, while everywhere else is bright sunny spring with flowers, tiny Kong sitting at the very top center of Gomgom's head"
 CH[08]="$GOMSAD; $KONG"
 IMG[09]="close shot at Kong's height: $GRY lying across the flat top of a small round tree stump, tiny Kong standing on the stump beside the arrow and pecking the middle of the arrow shaft with its little beak so the shaft snaps and bends in half, Gomgom sitting beside the stump watching with wide surprised eyes and an open mouth, sunbeams breaking through clouds, flowers all around"
@@ -66,7 +68,7 @@ IMG[11]="wide shot from directly behind of Gomgom walking away along a bright su
 CH[11]="$GOM; $KONG"
 
 # 12/8 영상 문장(씨댄스 2.5, 생성은 C:/tmp/vid1617.py)
-VTAIL="smooth gentle camera motion with a clear change of viewpoint, bright airy pastel light, light cheerful colors"
+VTAIL="smooth gentle camera motion, bright airy pastel light, light cheerful colors"
 declare -A MOV DUR
 MOV[01]="Gomgom's shoulders shake gently as it sniffles, its lips pout and tremble, Kong on its head peeks down worriedly, the camera slowly pushes in toward Gomgom from the front"
 DUR[01]=4
@@ -76,11 +78,11 @@ MOV[03]="Gomgom gently blows on its scraped knee with puffed cheeks and flinches
 DUR[03]=4
 MOV[04]="the little grey rain cloud puffs up and swells above Gomgom's head while its shoulders sink lower and its ears droop, a few tiny raindrops fall, Kong on the stump leans toward it, the camera slowly rises from low to a slightly higher angle"
 DUR[04]=4
-MOV[05]="the yellow and the grey felt arrows bob gently up and down in the sky like floating balloons, petals drift past, the camera slides slowly sideways across the meadow"
+MOV[05]="the yellow felt arrow and then the grey felt arrow fly smoothly across the sky from left to right one after the other, both pointing to the right, the camera pans to the right following the arrows, felt clouds drift slowly"
 DUR[05]=4
-MOV[06]="the yellow felt arrow lands softly with a little bounce and settles stuck at a slant in the grass, felt petals puff up around it and float down, the camera stays at ground level and slowly circles a little"
+MOV[06]="the yellow felt arrow flies in from the left and lands in the grass with a soft bounce, sticking at a slant, felt petals pop up around it and float down, the camera stays still at ground level"
 DUR[06]=4
-MOV[07]="Gomgom turns the grey felt arrow over in its paws and fiddles with it sadly, a tear wobbles in its eye, Kong looks down at the arrow, the camera moves slowly over Gomgom's shoulder"
+MOV[07]="the grey felt arrow flies in from the left and lands right beside the yellow arrow in the very same spot with a soft bounce, sticking at a slant, felt petals burst up even higher and float down, the camera stays still at ground level"
 DUR[07]=4
 MOV[08]="the grey rain cloud above Gomgom grows bigger and darker, tiny raindrops patter down on Gomgom only, Gomgom hunches sadly holding the arrow, the camera slowly pulls back to a wide shot showing the sunny meadow all around"
 DUR[08]=4
@@ -91,6 +93,8 @@ DUR[10]=4
 MOV[11]="Gomgom walks slowly away along the sunny flower path with Kong on its head, felt petals drift through the air, the camera slowly pulls back and rises behind them, keeping them small in the wide bright landscape"
 DUR[11]=6
 
+# 12/9: 인물 없는 컷은 영상 문장에 SIZE를 넣지 않음(맨몸 인형 원인) — vid1617c.py가 읽음
+NOCHARV="05 06 07"
 mkdir -p img
 KEYS="01 02 03 04 05 06 07 08 09 10 11"
 [ $# -ge 2 ] && KEYS="${*:2}"

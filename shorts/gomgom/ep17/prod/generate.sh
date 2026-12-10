@@ -42,8 +42,8 @@ POT="Raccoon Potter, a kind gentle needle-felted raccoon of smooth velvety grey 
 CUP="a small sky-blue ceramic teacup"
 IMG[01]="medium shot of Gomgom standing by a cozy room window holding $CUP with a crack in both paws, looking down at it with a sad droopy face, tiny Kong sitting at the very top center of Gomgom's head, a knitted curtain, potted plants on the windowsill, a little felt town and green hills visible far outside the window"
 CH[01]="$GOM; $KONG"
-IMG[02]="extreme close-up of only two small cream felt bear paws holding $CUP with a jagged lightning-shaped crack running down its side, the cup filling most of the frame, no face visible, only the paws and the cup, soft window light on the glaze, the cozy room softly blurred behind"
-CH[02]="$GOM"
+IMG[02]="close-up from just behind and above Gomgom's shoulder looking down: Gomgom's head is bowed and visible at the side of the frame with its round ear and soft pink cheek, its two paws hold $CUP with a jagged lightning-shaped crack in the center of the frame, a sad quiet moment, soft window light on the glaze, the cozy room softly blurred behind"
+CH[02]="$GOMSAD"
 IMG[03]="shot of a wooden table by the window with $CUP with a crack sitting on it, Gomgom sitting at the table with its chin resting on its paws staring at the cup, tiny Kong standing on the tabletop next to the cup also staring at it with its head tilted, a little vase of felt flowers, the window and a far view of hills behind"
 CH[03]="$GOM; $KONG"
 IMG[04]="cozy pottery workshop with shelves of handmade bowls and a potter's wheel, Raccoon Potter opening the lid of a small jar full of shimmering gold powder that glows softly, Gomgom standing beside it holding $CUP with a crack and watching with wide eyes, tiny Kong sitting at the very top center of Gomgom's head, sunlight through the workshop windows"
@@ -65,11 +65,11 @@ CH[11]=""
 NOREF[08]=1
 
 # 12/8 영상 문장(씨댄스 2.5, 생성은 C:/tmp/vid1617.py)
-VTAIL="smooth gentle camera motion with a clear change of viewpoint, bright airy pastel light, light cheerful colors"
+VTAIL="smooth gentle camera motion, bright airy pastel light, light cheerful colors"
 declare -A MOV DUR
 MOV[01]="Gomgom looks down at the cracked teacup and lets out a small sigh, its shoulders droop, Kong on its head peeks down at the cup, the camera slowly pushes in"
 DUR[01]=4
-MOV[02]="the two paws slowly turn the cracked sky-blue teacup to show the lightning-shaped crack, soft light glints on the glaze, the camera moves in a slow half circle around the cup"
+MOV[02]="Gomgom slowly turns the cracked teacup in its paws and looks down at the crack sadly, its ear droops a little, the camera stays close over its shoulder with a very slow push in"
 DUR[02]=4
 MOV[03]="Gomgom blinks slowly while resting its chin on its paws, Kong tilts its head left and right looking at the cup, the camera stays still with only a very slight drift"
 DUR[03]=4
@@ -90,6 +90,8 @@ DUR[10]=4
 MOV[11]="the warm sunset light slowly brightens and the gold seam on the teacup glimmers, a gentle breeze moves the curtain, the camera slowly pulls back from the cup revealing the window and the sunset village"
 DUR[11]=6
 
+# 12/9: 인물 없는 컷은 영상 문장에 SIZE를 넣지 않음(맨몸 인형 원인) — vid1617c.py가 읽음
+NOCHARV="05 06 07 08 11"
 mkdir -p img
 KEYS="01 02 03 04 05 06 07 08 09 10 11"
 [ $# -ge 2 ] && KEYS="${*:2}"
