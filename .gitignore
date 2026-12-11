@@ -84,3 +84,4 @@ shorts/gomgom/blendertest/render/
 # 파이썬 캐시 (전체)
 __pycache__/
 *.pyc
+shorts/gomgom/review_site/functions/node_modules/

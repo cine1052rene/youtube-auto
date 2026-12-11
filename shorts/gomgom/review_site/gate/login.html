@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>로그인</title><style>body{font-family:system-ui,sans-serif;background:#FBF6EE;color:#3A2F25;display:flex;min-height:90vh;align-items:center;justify-content:center;margin:0}
+.b{background:#FFFDF9;border:1px solid #EADFCF;border-radius:14px;padding:28px 24px;text-align:center;max-width:320px}button{font-size:16px;padding:12px 18px;border-radius:10px;border:1px solid #D9CBB6;background:#fff;cursor:pointer}#m{font-size:13px;color:#85766A;margin-top:12px;min-height:1em}</style></head>
+<body><div class="b"><h2 style="margin:0 0 6px">🔒 비공개 페이지</h2><p style="font-size:14px;color:#85766A;margin:0 0 18px">허용된 계정만 볼 수 있어요</p>
+<button id="g">Google 계정으로 로그인</button><div id="m"></div></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+const app = initializeApp({ apiKey: 'AIzaSyCRtDWC-_5BW0vxuhdSPviKS3bjUMEVWYI', authDomain: 'emeraldworks.firebaseapp.com', projectId: 'emeraldworks', appId: '1:587298553343:web:9a2592f3669c3d4934bbca' });
+const auth = getAuth(app), m = document.getElementById('m');
+const next = new URLSearchParams(location.search).get('next') || '/';
+document.getElementById('g').onclick = async () => {
+  m.textContent = '확인 중…';
+  try {
+    const u = await signInWithPopup(auth, new GoogleAuthProvider());
+    const r = await fetch('/__session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: await u.user.getIdToken() }) });
+    const j = await r.json(); await signOut(auth);
+    if (j.ok) location.replace(next.startsWith('/') && !next.startsWith('//') ? next : '/'); else m.textContent = j.msg || '로그인 실패';
+  } catch (e) { m.textContent = '로그인 창이 닫혔거나 실패했어요'; }
+};
+</script></body></html>
