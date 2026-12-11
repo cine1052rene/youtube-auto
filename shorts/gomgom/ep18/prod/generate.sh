@@ -41,7 +41,7 @@ BUFFALO="Grandpa Buffalo, a kind old felt water buffalo with soft grey wool, lon
 CRANE="Teacher Crane, a kind elegant needle-felted white crane with a small red felt crown patch, long thin neck, long beak, white feathers with black wing tips, long thin legs, a little taller than Gomgom"
 POT="Raccoon Potter, a kind gentle needle-felted raccoon of smooth velvety grey felt with a dark eye mask, a striped bushy tail and a calm warm smile, wearing a brown felt apron, about as tall as Gomgom"
 CUP="the small sky-blue ceramic teacup mended with shiny gold seams"
-R_T=../../ep13/prod/img/09.png; R_B=../../ep14/prod/img/06.png; R_C=../../ep15/prod/img/06.png; R_P=../../ep17/prod/img/04.png
+R_K=../../ep16/prod/img/10.png; R_T=../../ep13/prod/img/09.png; R_B=../../ep14/prod/img/06.png; R_C=../../ep15/prod/img/06.png; R_P=../../ep17/prod/img/04.png
 declare -A XREF
 NOREF[01]=1; NOREF[10]=1; NOREF[11]=1
 IMG[01]="wide shot of a small cozy wooden cottage on a snowy hill in a felt forest at a snowy winter evening, every window glowing with warm golden light, thick snow on the roof and a curl of chimney smoke, snow-covered pine trees around, a tiny village with warm lights far away in the valley, gentle falling snow, no characters, no animals, no dolls at all"
@@ -50,8 +50,8 @@ IMG[02]="view from outside the cottage looking through a frosty wooden window wi
 CH[02]="$GOM"
 IMG[03]="cozy cottage living room at a snowy winter evening, Gomgom lighting a small candle on a low wooden table with a tiny felt match and spreading out a soft red and cream checkered blanket, tiny Kong sitting at the very top center of Gomgom's head, a crackling fireplace, knitted cushions, a window showing falling snow outside"
 CH[03]="$GOM; $KONG"
-IMG[04]="view from inside the cozy cottage toward the open wooden front door, snowy night outside, friends stepping inside with a little snow on their heads and shoulders: Grandpa Turtle and Teacher Crane in front, Grandpa Buffalo and Raccoon Potter right behind them, Gomgom standing at the door welcoming them with open arms, tiny Kong sitting at the very top center of Gomgom's head, warm light from inside"
-CH[04]="$GOM; $KONG; $TURTLE; $CRANE; $BUFFALO; $POT"; XREF[04]="$R_T $R_C $R_B $R_P"
+IMG[04]="view from inside the cozy cottage toward the open wooden front door, snowy night outside, exactly four guests stepping inside with a little snow on their heads, each one appearing only once: one Grandpa Turtle and one Teacher Crane in front, one Grandpa Buffalo and one Raccoon Potter right behind them, no duplicate characters, Gomgom standing at the door welcoming them with open arms, tiny slim Kong sitting at the very top center of Gomgom's head exactly like the small egg-shaped chick in the reference picture, warm light from inside"
+CH[04]="$GOM; $KONG; $TURTLE; $CRANE; $BUFFALO; $POT"; XREF[04]="$R_T $R_C $R_B $R_P $R_K"
 IMG[05]="cozy cottage living room, the friends greeting each other standing in a gentle row, from left to right Grandpa Turtle, Teacher Crane, Gomgom in the middle, Grandpa Buffalo and Raccoon Potter, all smiling and waving, tiny Kong sitting at the very top center of Gomgom's head, fireplace glow, garlands of felt pine branches"
 CH[05]="$GOM; $KONG; $TURTLE; $CRANE; $BUFFALO; $POT"; XREF[05]="$R_T $R_C $R_B $R_P"
 IMG[06]="high angle shot looking down at a round knitted rug in front of a glowing fireplace, Gomgom, Grandpa Turtle, Teacher Crane, Grandpa Buffalo and Raccoon Potter all sitting together in a circle, a candle and a tray of cocoa cups in the middle, tiny Kong sitting at the very top center of Gomgom's head, warm cozy light"
@@ -60,8 +60,8 @@ IMG[07]="close shot of Gomgom, Teacher Crane and Raccoon Potter sitting side by 
 CH[07]="$GOM; $KONG; $CRANE; $POT"; XREF[07]="$R_C $R_P"
 IMG[08]="medium shot of Gomgom pouring warm cocoa from a small felt pot into $CUP and handing it to Grandpa Turtle sitting on the right, soft steam rising, a plate of cookies, tiny Kong sitting at the very top center of Gomgom's head, fireplace glow"
 CH[08]="$GOM; $KONG; $TURTLE"; XREF[08]="$R_T"
-IMG[09]="close-up of tiny Kong sitting on a soft checkered blanket, drowsy with half-closed eyes, nodding off, Kong is tiny, much smaller than Gomgom's head, the warm fireplace glow softly blurred behind"
-CH[09]="$KONG"
+IMG[09]="close shot of tiny slim Kong drowsy with half-closed eyes, nodding off while sitting on the soft checkered blanket on Gomgom's lap, Kong is exactly the same small slim egg-shaped yellow chick as in the reference picture, not chubby, not round, much smaller than Gomgom's head, only Gomgom's cream felt paws and lap visible around Kong for scale, the warm fireplace glow softly blurred behind"
+CH[09]="$KONG"; XREF[09]="$R_K"
 IMG[10]="view through a frosty cottage window of a quiet snowy felt forest at night: a small crooked old tree and a little paper boat on a frozen pond both gently covered with fresh snow, snow falling softly, a tiny village with warm lights far away, no characters, no animals, no dolls at all"
 CH[10]=""
 IMG[11]="wide shot of the same small cozy wooden cottage on a snowy hill in a felt forest at a snowy winter evening, every window glowing with warm golden light, snow on the roof and chimney smoke, snow-covered pine trees, a tiny village with warm lights far away, gentle falling snow, no characters, no animals, no dolls at all"
