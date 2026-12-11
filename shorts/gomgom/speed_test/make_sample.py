@@ -9,7 +9,7 @@
 출력: speed_test/out/ep{ep}_{tag}.mp4 (540x960 미리보기 화질)
 """
 import json, subprocess, sys, pathlib, shutil, argparse
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 G = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
@@ -125,9 +125,13 @@ def render_sub(text, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     lines = wrap(text, A.subw); lh = 94; total = lh * len(lines); y0 = A.suby - total // 2
     maxw = max(font.getlength(l) for l in lines)
-    d.rounded_rectangle([W / 2 - maxw / 2 - 46, y0 - 24, W / 2 + maxw / 2 + 46, y0 + total + 16], radius=44, fill=(58, 40, 28, 110))
+    # 12/11 사용자 선택 C: 박스 없이 글자 뒤 부드러운 그림자만(박스가 캐릭터 얼굴을 가려서). 이전: 갈색 박스 alpha 110 + 테두리 5
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for i, l in enumerate(lines):
-        d.text((W / 2 - font.getlength(l) / 2, y0 + i * lh), l, font=font, fill=(255, 250, 240, 255), stroke_width=5, stroke_fill=(72, 50, 34, 255))
+        sd.text((W / 2 - font.getlength(l) / 2, y0 + i * lh + 4), l, font=font, fill=(40, 26, 16, 170), stroke_width=12, stroke_fill=(40, 26, 16, 170))
+    img = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), img); d = ImageDraw.Draw(img)
+    for i, l in enumerate(lines):
+        d.text((W / 2 - font.getlength(l) / 2, y0 + i * lh), l, font=font, fill=(255, 250, 240, 255), stroke_width=6, stroke_fill=(72, 50, 34, 255))
     img.save(path)
 
 
