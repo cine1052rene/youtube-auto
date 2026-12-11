@@ -50,8 +50,8 @@ IMG[02]="view from outside the cottage looking through a frosty wooden window wi
 CH[02]="$GOM"
 IMG[03]="cozy cottage living room at a snowy winter evening, Gomgom lighting a small candle on a low wooden table with a tiny felt match and spreading out a soft red and cream checkered blanket, tiny Kong sitting at the very top center of Gomgom's head, a crackling fireplace, knitted cushions, a window showing falling snow outside"
 CH[03]="$GOM; $KONG"
-IMG[04]="view from inside the cozy cottage toward the open wooden front door, snowy night outside, exactly four guests stepping inside with a little snow on their heads, each one appearing only once: one Grandpa Turtle and one Teacher Crane in front, one Grandpa Buffalo and one Raccoon Potter right behind them, no duplicate characters, Gomgom standing at the door welcoming them with open arms, tiny slim Kong sitting at the very top center of Gomgom's head exactly like the small egg-shaped chick in the reference picture, warm light from inside"
-CH[04]="$GOM; $KONG; $TURTLE; $CRANE; $BUFFALO; $POT"; XREF[04]="$R_T $R_C $R_B $R_P $R_K"
+IMG[04]="view from inside the cozy cottage toward the open wooden front door, snowy night outside, exactly two guests stepping in through the doorway with a little snow on their heads: one Grandpa Turtle and one Teacher Crane, only these two guests and no one else, Gomgom standing inside by the door welcoming them with open arms, tiny slim Kong sitting at the very top center of Gomgom's head exactly like the small egg-shaped chick in the reference picture, warm light from inside spilling onto the snow"
+CH[04]="$GOM; $KONG; $TURTLE; $CRANE"; XREF[04]="$R_T $R_C $R_K"
 IMG[05]="cozy cottage living room, the friends greeting each other standing in a gentle row, from left to right Grandpa Turtle, Teacher Crane, Gomgom in the middle, Grandpa Buffalo and Raccoon Potter, all smiling and waving, tiny Kong sitting at the very top center of Gomgom's head, fireplace glow, garlands of felt pine branches"
 CH[05]="$GOM; $KONG; $TURTLE; $CRANE; $BUFFALO; $POT"; XREF[05]="$R_T $R_C $R_B $R_P"
 IMG[06]="high angle shot looking down at a round knitted rug in front of a glowing fireplace, Gomgom, Grandpa Turtle, Teacher Crane, Grandpa Buffalo and Raccoon Potter all sitting together in a circle, a candle and a tray of cocoa cups in the middle, tiny Kong sitting at the very top center of Gomgom's head, warm cozy light"
@@ -72,7 +72,7 @@ declare -A MOV DUR
 MOV[01]="the camera slowly moves in toward the glowing cottage across the snow, snowflakes falling gently, chimney smoke curling"; DUR[01]=4
 MOV[02]="the camera keeps slowly moving closer to the frosty window toward the warm room inside, snowflakes drifting past the glass"; DUR[02]=4
 MOV[03]="Gomgom lights the little candle and the flame flickers up, then Gomgom shakes out the checkered blanket and spreads it, Kong bounces on its head, the camera stays almost still at candle height"; DUR[03]=4
-MOV[04]="the door swings open, a little snow and cold air drift in, the friends step inside one after another shaking snow off, Gomgom waves them in happily, the camera stays still facing the door"; DUR[04]=4
+MOV[04]="the door swings open, a little snow and cold air drift in, Grandpa Turtle and Teacher Crane step inside one after the other shaking off the snow, Gomgom waves them in happily, the camera stays still facing the door"; DUR[04]=4
 MOV[05]="the friends wave and bow to each other with warm smiles, the camera pans slowly from left to right across them one by one"; DUR[05]=4
 MOV[06]="the fire flickers and everyone settles into the circle smiling, the camera slowly circles above them and gently lowers"; DUR[06]=4
 MOV[07]="the candle flame flickers softly and the three friends snuggle under the blanket smiling, the camera glides slowly sideways past the candle"; DUR[07]=4
